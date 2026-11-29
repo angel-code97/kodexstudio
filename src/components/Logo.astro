@@ -1,0 +1,14 @@
+---
+interface Props { class?: string; claro?: boolean }
+const { class: clase = '', claro = false } = Astro.props;
+---
+<span class:list={['inline-flex items-center gap-2.5', clase]}>
+  <svg class="size-10 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="18" class={claro ? 'fill-white' : 'fill-navy'} />
+    <path d="M22 20 12 32l10 12M42 20l10 12-10 12" fill="none" class={claro ? 'stroke-teal' : 'stroke-sky'} stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M28 18v28M28 33l9-11M31 30l7 14" fill="none" class={claro ? 'stroke-navy' : 'stroke-white'} stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class:list={['font-sans text-sm font-bold uppercase tracking-[0.18em]', claro ? 'text-white' : 'text-navy']}>
+    Kódex <span class={claro ? 'text-sky' : 'text-teal-ink'}>Studio</span>
+  </span>
+</span>

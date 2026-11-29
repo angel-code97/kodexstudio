@@ -1,0 +1,544 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import Destello from '../components/Destello.astro';
+import Sello from '../components/Sello.astro';
+import { Image } from 'astro:assets';
+import capturaHuitzuco from '../assets/proyectos/huitzuco.jpg';
+import { SITIO, CONTACTO, PROYECTOS, PREGUNTAS, enlaceWhatsApp } from '../config';
+
+const whatsapp = enlaceWhatsApp();
+const anio = new Date().getFullYear();
+
+const incluye = [
+  { icono: 'celular', titulo: 'Hecho para celular', texto: 'Se diseña primero para la pantalla del teléfono' },
+  { icono: 'mensaje', titulo: 'WhatsApp a un toque', texto: 'Te escriben con un mensaje ya preparado' },
+  { icono: 'rayo', titulo: 'Carga rápido', texto: 'Abre al momento, aunque la señal no ayude' },
+  { icono: 'compartir', titulo: 'Listo para compartir', texto: 'Se ve bien al pegarlo en Facebook y WhatsApp' },
+  { icono: 'paneles', titulo: 'Diseño a tu medida', texto: 'Con tus colores, tus fotos y tus textos' },
+  { icono: 'codigo', titulo: 'Diseño y código', texto: 'De la idea a la página publicada, sin intermediarios' },
+] as const;
+
+const pasos = [
+  { titulo: 'Platicamos', texto: 'Nos cuentas qué necesitas', clase: 'bg-beige text-navy' },
+  { titulo: 'Diseño', texto: 'Preparamos tu propuesta', clase: 'bg-sky text-navy' },
+  { titulo: 'Revisas', texto: 'Ajustamos lo que falte', clase: 'bg-teal text-white' },
+  { titulo: 'Se publica', texto: 'Lista para compartir', clase: 'bg-navy text-white' },
+];
+
+const proyecto = PROYECTOS[0];
+// Servicios, igual que en la página de Facebook.
+// PENDIENTE: Luis confirma las descripciones de Sistemas y Herramientas digitales.
+const servicios = [
+  {
+    icono: 'paneles',
+    titulo: 'Páginas web',
+    texto: 'Sitios y landing pages para presentar tu negocio, tu evento o tu comunidad, hechos para verse bien en el celular.',
+  },
+  {
+    icono: 'datos',
+    titulo: 'Sistemas',
+    texto: 'Soluciones a la medida para organizar la información y el trabajo de tu negocio.',
+  },
+  {
+    icono: 'herramienta',
+    titulo: 'Herramientas digitales',
+    texto: 'Herramientas que te ahorran tiempo y facilitan el día a día de tu negocio.',
+  },
+] as const;
+
+// Título del inicio partido en palabras para la animación de entrada.
+// Datos estructurados para Google (schema.org). Solo datos reales del estudio.
+const datosNegocio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITIO.nombre,
+  slogan: SITIO.lema,
+  description: SITIO.descripcion,
+  url: SITIO.url,
+  image: `${SITIO.url}/og.png`,
+  logo: `${SITIO.url}/apple-touch-icon.png`,
+  telephone: `+${CONTACTO.whatsapp}`,
+  sameAs: [CONTACTO.facebook].filter(Boolean),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios',
+    itemListElement: ['Páginas web', 'Sistemas', 'Herramientas digitales'].map((name) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name },
+    })),
+  },
+};
+
+const tituloNormal = ['Tu', 'negocio', 'merece'];
+const tituloCursiva = ['su', 'propia', 'página.'];
+
+const publico = [
+  { icono: 'tienda', titulo: 'Negocios de la región', texto: 'Tu horario, tu ubicación y lo que ofreces, en un enlace fácil de compartir.' },
+  { icono: 'cohete', titulo: 'Emprendedores', texto: 'Arranca con una página clara que explique lo que haces y lleve a tus clientes a escribirte.' },
+  { icono: 'calendario', titulo: 'Eventos', texto: 'Jaripeos, ferias, bailes y fiestas con su fecha, su flyer y cómo llegar.' },
+  { icono: 'comunidad', titulo: 'Páginas de Facebook', texto: 'Si ya tienes comunidad en redes, dale una casa propia donde todo esté en orden.' },
+] as const;
+
+const nav = [
+  { href: '#servicios', texto: 'Servicios' },
+  { href: '#para-quien', texto: 'Para quién' },
+  { href: '#proyectos', texto: 'Proyectos' },
+  // { href: '#preguntas', texto: 'Preguntas' }, // oculta junto con la sección
+  { href: '#contacto', texto: 'Contacto' },
+];
+---
+
+<Base>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(datosNegocio)} />
+  <!-- Encabezado -->
+  <header class="sticky top-0 z-40 bg-beige/85 backdrop-blur-md">
+    <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <a href="#inicio" aria-label="Kódex Studio, inicio" class="rounded-lg">
+        <Logo />
+      </a>
+      <nav aria-label="Principal" class="hidden lg:block">
+        <ul class="flex items-center gap-8 text-sm font-medium">
+          {nav.map((n) => (
+            <li><a class="transition-colors hover:text-teal-ink" href={n.href}>{n.texto}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a href={whatsapp} target="_blank" rel="noopener" class="btn-primary min-h-11 whitespace-nowrap px-5 text-sm">
+        <Icon name="whatsapp" class="size-4" />
+        <span class="sm:hidden">Cotizar</span><span class="hidden sm:inline">Cotiza tu página</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section id="inicio" class="relative overflow-hidden">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-12">
+        <div class="relative z-10">
+          <p class="entrada eyebrow inline-block rounded-full bg-sky px-4 py-1.5 text-navy">{SITIO.lema}</p>
+          <h1 class="mt-6 text-[3.1rem] font-semibold leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.2rem]">
+            {tituloNormal.map((palabra, i) => (
+              <><span class="mascara"><span class="palabra" style={`--d:${120 + i * 70}`}>{palabra}</span></span>{' '}</>
+            ))}
+            <em class="font-medium text-teal">
+              {tituloCursiva.map((palabra, i) => (
+                <><span class="mascara"><span class="palabra" style={`--d:${330 + i * 70}`}>{palabra}</span></span>{i < tituloCursiva.length - 1 && ' '}</>
+              ))}
+            </em>
+          </h1>
+          <p class="entrada mt-7 max-w-md text-lg text-muted" style="--d:620">
+            En Kódex Studio creamos páginas web, sistemas y herramientas digitales para tu negocio.
+            Tú lo imaginas, nosotros lo creamos.
+          </p>
+          <div class="entrada mt-8 flex flex-col gap-3 sm:flex-row" style="--d:740">
+            <a href={whatsapp} target="_blank" rel="noopener" class="btn-primary">
+              <Icon name="whatsapp" class="size-5" />
+              Cotiza tu página
+            </a>
+            <a href="#proyectos" class="btn-outline">Ver proyectos</a>
+          </div>
+        </div>
+
+        <!-- Composición: círculos + teléfono ilustrado + sello -->
+        <div class="relative mx-auto aspect-square w-full max-w-[520px]" aria-hidden="true">
+          <div class="entrada-escala absolute right-0 top-0 size-[88%] rounded-full bg-sky" style="--d:100"></div>
+          <div class="entrada-escala absolute bottom-[4%] left-[2%] size-[46%] rounded-full bg-deco" style="--d:260"></div>
+          <Destello class="absolute right-[6%] top-[4%] size-12 text-white" />
+          <Destello class="absolute left-[4%] top-[14%] size-8 text-deco" />
+
+          <!-- Ventana de navegador detrás -->
+          <div class="entrada-derecha absolute right-[2%] top-[18%] w-[58%] rotate-3 overflow-hidden rounded-2xl bg-white shadow-xl" style="--d:420">
+            <div class="flex gap-1.5 border-b border-line px-3 py-2">
+              <span class="size-2 rounded-full bg-sky"></span><span class="size-2 rounded-full bg-sky"></span><span class="size-2 rounded-full bg-sky"></span>
+            </div>
+            <div class="space-y-2 p-3">
+              <div class="h-16 rounded-lg bg-navy"></div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="h-8 rounded-md bg-beige"></div><div class="h-8 rounded-md bg-sky"></div><div class="h-8 rounded-md bg-beige"></div>
+              </div>
+              <div class="h-2 w-3/4 rounded-full bg-line"></div>
+              <div class="h-2 w-1/2 rounded-full bg-line"></div>
+            </div>
+          </div>
+
+          <!-- Teléfono al frente -->
+          <div class="entrada-telefono absolute left-[24%] top-[10%] w-[40%] -rotate-6 rounded-[2rem] bg-navy p-1.5 shadow-2xl shadow-navy/40" style="--d:540">
+            <div class="overflow-hidden rounded-[1.6rem] bg-beige">
+              <div class="bg-navy px-3 pb-4 pt-5 text-white">
+                <div class="h-1.5 w-8 rounded-full bg-sky/70"></div>
+                <div class="mt-2.5 h-2.5 w-[85%] rounded-full bg-white"></div>
+                <div class="mt-1.5 h-2.5 w-[60%] rounded-full bg-white"></div>
+                <div class="mt-3 inline-block rounded-full bg-teal px-2 py-0.5 text-[8px] font-bold">12d 04h</div>
+              </div>
+              <div class="space-y-2 p-2.5">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="aspect-[3/4] rounded-lg bg-sky"></div>
+                  <div class="aspect-[3/4] rounded-lg bg-teal/70"></div>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-line"></div>
+                <div class="h-1.5 w-2/3 rounded-full bg-line"></div>
+                <div class="flex items-center justify-center gap-1 rounded-full bg-navy py-1.5 text-[8px] font-bold text-white">
+                  <Icon name="mensaje" class="size-2.5" /> WhatsApp
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <Sello texto="TU PÁGINA · TU NEGOCIO · TU MARCA · " class="entrada-sello absolute bottom-[6%] right-[10%] size-[30%] shadow-xl" estilo="--d:860">
+            <Icon name="codigo" class="size-[32%] text-teal" />
+          </Sello>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-20">
+      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end" data-reveal>
+        <div class="max-w-2xl">
+          <p class="eyebrow">Servicios</p>
+          <h2 class="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">
+            Soluciones digitales <em class="font-medium text-teal">para tu negocio.</em>
+          </h2>
+        </div>
+      </div>
+      <ul class="mt-10 grid gap-4 md:grid-cols-3">
+        {servicios.map((sv, i) => (
+          <li
+            data-reveal
+            style={`--i:${i}`}
+            class:list={[
+              'relative overflow-hidden rounded-[1.75rem] p-7 sm:p-8',
+              i === 0 ? 'bg-navy text-white' : 'card',
+            ]}
+          >
+            {i === 0 && <div class="absolute -bottom-16 -right-16 size-48 rounded-full bg-deco/50" aria-hidden="true"></div>}
+            <span class:list={['relative grid size-14 place-items-center rounded-full', i === 0 ? 'bg-white text-navy' : 'bg-sky text-navy']}>
+              <Icon name={sv.icono} class="size-6" />
+            </span>
+            <h3 class="relative mt-6 text-2xl font-semibold">{sv.titulo}</h3>
+            <p class:list={['relative mt-2', i === 0 ? 'text-white/85' : 'text-muted']}>{sv.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Para quién -->
+    <section id="para-quien" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-20">
+      <div class="max-w-2xl" data-reveal>
+        <p class="eyebrow">Para quién</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">
+          Una página propia, <em class="font-medium text-teal">para lo que ya estás haciendo.</em>
+        </h2>
+      </div>
+      <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {publico.map((p, i) => (
+          <li data-reveal style={`--i:${i}`} class="card p-4 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
+            <span class="grid size-10 place-items-center rounded-full bg-navy text-white sm:size-12">
+              <Icon name={p.icono} />
+            </span>
+            <h3 class="mt-4 text-lg font-semibold leading-snug sm:mt-5 sm:text-xl">{p.titulo}</h3>
+            <p class="mt-2 text-sm text-muted sm:text-[15px]">{p.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="card p-5 sm:p-8">
+        <div class="flex flex-wrap items-end justify-between gap-3" data-reveal>
+          <h2 class="text-3xl font-semibold sm:text-4xl">Proyectos</h2>
+          <a href={proyecto.url} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal-ink hover:text-navy">
+            Ver en vivo <Icon name="derecha" class="size-4" />
+            <span class="sr-only">(abre en una pestaña nueva)</span>
+          </a>
+        </div>
+
+        <div class="mt-6 grid gap-4 lg:grid-cols-3">
+          <!-- Proyecto real -->
+          <a
+            data-reveal
+            href={proyecto.url}
+            target="_blank"
+            rel="noopener"
+            class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky to-beige transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-span-2"
+          >
+            <!-- Captura dentro de una ventana de navegador -->
+            <div class="relative px-4 pt-4 sm:px-7 sm:pt-7">
+              <Destello class="absolute right-3 top-2 z-10 size-8 text-deco sm:right-4 sm:top-3" />
+              <div class="overflow-hidden rounded-2xl bg-navy shadow-[0_24px_50px_-24px_rgb(28_36_51/0.6)]">
+                <div class="flex items-center gap-1.5 px-4 py-2.5">
+                  <span class="size-2.5 rounded-full bg-white/25"></span>
+                  <span class="size-2.5 rounded-full bg-white/25"></span>
+                  <span class="size-2.5 rounded-full bg-white/25"></span>
+                  <span class="ml-2 truncate rounded-full bg-white/10 px-3 py-0.5 text-[11px] text-sky">{proyecto.dominio}</span>
+                </div>
+                <div class="relative overflow-hidden">
+                  <Image
+                    src={capturaHuitzuco}
+                    alt="Portada del sitio Huitzuco Jaripeyero: todos los jaripeos y ferias de la región, en un solo lugar."
+                    widths={[600, 900, 1200]}
+                    sizes="(min-width: 1024px) 700px, 100vw"
+                    class="block aspect-[40/21] w-full object-cover grayscale-[45%] transition-[transform,filter] duration-500 group-hover:scale-[1.02] group-hover:grayscale-0 group-focus-visible:grayscale-0 motion-reduce:transition-none"
+                  />
+                  <!-- Tinte con la paleta: se quita al pasar el mouse -->
+                  <div class="pointer-events-none absolute inset-0 bg-teal mix-blend-color opacity-40 transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none" aria-hidden="true"></div>
+                  <div class="pointer-events-none absolute inset-0 bg-navy/5 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid gap-6 p-6 pb-16 sm:grid-cols-[1.1fr_0.9fr] sm:p-7 sm:pb-7">
+              <div>
+                <p class="eyebrow">{proyecto.tipo}</p>
+                <h3 class="mt-2 text-3xl font-semibold leading-tight text-navy">{proyecto.nombre}</h3>
+                <p class="mt-3 text-[15px] text-muted">{proyecto.resumen}</p>
+              </div>
+              <ul class="space-y-2 sm:pr-12 sm:pt-7">
+                {proyecto.puntos.map((punto) => (
+                  <li class="flex items-start gap-2.5 text-[15px] font-medium">
+                    <Icon name="check" class="mt-0.5 size-5 shrink-0 text-teal-ink" />
+                    {punto}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <span class="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full bg-white text-navy shadow-md transition-colors group-hover:bg-navy group-hover:text-white">
+              <Icon name="flecha" class="size-5" />
+            </span>
+            <span class="sr-only">(abre en una pestaña nueva)</span>
+          </a>
+
+          <!-- Siguiente proyecto -->
+          <a
+            data-reveal
+            style="--i:1"
+            href={whatsapp} target="_blank" rel="noopener"
+            class="group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-3xl bg-navy p-6 text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7"
+          >
+            <div class="absolute -bottom-16 -right-16 size-52 rounded-full bg-deco/50" aria-hidden="true"></div>
+            <Destello class="absolute right-6 top-6 size-9 text-sky" />
+            <div class="relative">
+              <p class="eyebrow text-sky!">Tu proyecto</p>
+              <h3 class="mt-3 text-3xl font-semibold leading-tight">
+                El siguiente <em class="font-medium text-sky">puede ser el tuyo.</em>
+              </h3>
+            </div>
+            <ul class="relative mt-6 flex flex-wrap gap-2" aria-label="Servicios">
+              {servicios.map((sv) => (
+                <li class="rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white/85">{sv.titulo}</li>
+              ))}
+            </ul>
+            <div class="relative mt-6">
+              <p class="max-w-[17rem] text-[15px] text-white/85">
+                Cuéntanos de tu negocio o evento y armamos tu proyecto.
+              </p>
+              <span class="btn mt-5 bg-white text-navy group-hover:bg-sky">
+                <Icon name="whatsapp" class="size-5" />
+                Escríbenos
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué incluye + Cómo trabajamos -->
+    <section id="incluye" class="mx-auto grid max-w-6xl gap-8 px-4 pt-8 sm:px-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <div data-reveal class="card p-5 sm:p-8">
+        <h2 class="text-3xl font-semibold sm:text-4xl">Qué incluye tu página</h2>
+        <ul class="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+          {incluye.map((f) => (
+            <li class="flex gap-3.5">
+              <span class="grid size-12 shrink-0 place-items-center rounded-full bg-sky text-navy">
+                <Icon name={f.icono} />
+              </span>
+              <div>
+                <h3 class="font-sans font-semibold">{f.titulo}</h3>
+                <p class="text-sm text-muted">{f.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div id="como-trabajamos" data-reveal style="--i:1" class="card relative p-5 sm:p-8">
+        <Destello class="absolute right-6 top-6 size-9 text-deco" />
+        <h2 class="text-3xl font-semibold leading-tight sm:text-4xl">Cómo <em class="font-medium text-teal-ink">trabajamos</em></h2>
+        <ol class="mt-6 grid grid-cols-2 gap-3">
+          {pasos.map((p, i) => (
+            <li class:list={['rounded-2xl p-4', p.clase]}>
+              <span class="font-heading text-3xl font-semibold leading-none">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-2 font-sans text-sm font-semibold uppercase tracking-wide">{p.titulo}</h3>
+              <p class="mt-0.5 text-xs font-medium opacity-90">{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {/* Preguntas frecuentes: oculta por ahora, falta escribir las respuestas.
+    <!-- Preguntas frecuentes -->
+    <section id="preguntas" class="mx-auto grid max-w-6xl gap-8 px-4 pt-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:pt-28">
+      <div data-reveal>
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">
+          Lo que más nos <em class="font-medium text-teal">preguntan.</em>
+        </h2>
+        <p class="mt-4 max-w-sm text-muted">¿Tienes otra duda? Escríbenos y te respondemos.</p>
+      </div>
+      <div data-reveal style="--i:1" class="card divide-y divide-line px-5 sm:px-8">
+        {PREGUNTAS.map((q) => (
+          <details class="group py-1">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
+              {q.pregunta}
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sky text-navy transition-transform duration-200 group-open:rotate-45">
+                <Icon name="mas" class="size-4" />
+              </span>
+            </summary>
+            {q.respuesta ? (
+              <p class="pb-5 pr-12 text-muted">{q.respuesta}</p>
+            ) : (
+              <p class="pendiente mb-5">PENDIENTE: respuesta (src/config.ts → PREGUNTAS)</p>
+            )}
+          </details>
+        ))}
+      </div>
+    </section>
+    */}
+
+    <!-- Cierre / Contacto -->
+    <section id="contacto" class="relative mx-auto max-w-6xl overflow-hidden px-4 pb-10 pt-20 sm:px-6 lg:pt-28">
+      <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_auto_0.9fr]">
+        <div data-reveal>
+          <h2 class="text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
+            Hagamos tu página <em class="font-medium text-teal">juntos.</em>
+          </h2>
+          <p class="mt-5 text-lg font-medium text-muted sm:text-xl">Tú lo imaginas, nosotros lo creamos.</p>
+        </div>
+
+        <Sello texto="CUÉNTANOS TU IDEA · ESCRÍBENOS · " class="relative mx-auto hidden size-36 lg:grid" fondo="var(--color-navy)" tinta="var(--color-sky)">
+          <Icon name="mensaje" class="size-10 text-white" />
+        </Sello>
+
+        <div data-reveal style="--i:1" class="relative overflow-hidden rounded-[1.75rem] bg-teal p-7 text-white">
+          <Destello class="absolute -right-3 -top-3 size-20 text-sky/60" />
+          <h3 class="relative text-2xl font-semibold leading-tight">¿Tienes un proyecto en mente?</h3>
+          <p class="relative mt-3 text-white">
+            Cada proyecto se cotiza según lo que necesitas. Escríbenos y te decimos cómo lo haríamos.
+          </p>
+          <a href={whatsapp} target="_blank" rel="noopener" class="btn-light relative mt-6">
+            <Icon name="whatsapp" class="size-5" />
+            Escríbenos
+          </a>
+        </div>
+      </div>
+
+      <!-- Datos de contacto -->
+      <div class="mt-14 border-t border-line pt-8">
+        <p class="eyebrow">Encuéntranos en</p>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {CONTACTO.whatsapp ? (
+            <a href={whatsapp} target="_blank" rel="noopener" class="btn-outline">
+              <Icon name="whatsapp" /> WhatsApp
+            </a>
+          ) : (
+            <p class="pendiente">PENDIENTE: WhatsApp (src/config.ts)</p>
+          )}
+          {CONTACTO.messenger && (
+            <a href={CONTACTO.messenger} target="_blank" rel="noopener" class="btn-outline">
+              <Icon name="messenger" /> Messenger
+              <span class="sr-only">(abre en una pestaña nueva)</span>
+            </a>
+          )}
+          {CONTACTO.facebook && (
+            <a href={CONTACTO.facebook} target="_blank" rel="noopener" class="btn-outline">
+              <Icon name="facebook" /> Facebook
+              <span class="sr-only">(abre en una pestaña nueva)</span>
+            </a>
+          )}
+          {CONTACTO.instagram && (
+            <a href={CONTACTO.instagram} target="_blank" rel="noopener" class="btn-outline">
+              <Icon name="instagram" /> Instagram
+              <span class="sr-only">(abre en una pestaña nueva)</span>
+            </a>
+          )}
+          {CONTACTO.correo && (
+            <a href={`mailto:${CONTACTO.correo}`} class="btn-outline">
+              <Icon name="correo" /> {CONTACTO.correo}
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-sky">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_1fr_auto] md:items-start">
+      <div>
+        <Logo claro />
+        <p class="mt-4 max-w-xs text-sm text-sky/80">{SITIO.descripcion}</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
+          {nav.map((n) => (
+            <li><a class="inline-flex min-h-10 items-center transition-colors hover:text-white" href={n.href}>{n.texto}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <ul class="flex gap-3" aria-label="Redes y contacto">
+        <li>
+          <a href={whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp (abre en una pestaña nueva)" class="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-navy">
+            <Icon name="whatsapp" />
+          </a>
+        </li>
+        {CONTACTO.messenger && (
+          <li>
+            <a href={CONTACTO.messenger} target="_blank" rel="noopener" aria-label="Messenger (abre en una pestaña nueva)" class="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-navy">
+              <Icon name="messenger" />
+            </a>
+          </li>
+        )}
+        {CONTACTO.facebook && (
+          <li>
+            <a href={CONTACTO.facebook} target="_blank" rel="noopener" aria-label="Facebook (abre en una pestaña nueva)" class="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white hover:text-navy">
+              <Icon name="facebook" />
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-sky/70 sm:px-6">© {anio} {SITIO.nombre} · {SITIO.lema}</p>
+    </div>
+  </footer>
+  <!-- Botón flotante de WhatsApp (solo celular), aparece al bajar -->
+  <a
+    id="flotante"
+    inert
+    href={whatsapp} target="_blank" rel="noopener"
+    aria-label="Cotiza tu página por WhatsApp"
+    class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 inline-flex min-h-14 translate-y-24 items-center gap-2.5 rounded-full bg-navy pl-4 pr-5 font-semibold text-white opacity-0 shadow-[0_12px_28px_-8px_rgb(28_36_51/0.7)] transition-[transform,opacity] duration-300 motion-reduce:transition-none lg:hidden data-[visible]:translate-y-0 data-[visible]:opacity-100"
+  >
+    <Icon name="whatsapp" class="size-6" />
+    Cotiza
+  </a>
+  <script>
+    const boton = document.getElementById('flotante');
+    const inicio = document.getElementById('inicio');
+    const contacto = document.getElementById('contacto');
+    if (boton && inicio && contacto) {
+      let pasoInicio = false;
+      let enContacto = false;
+      const actualizar = () => {
+        const mostrar = pasoInicio && !enContacto;
+        boton.toggleAttribute('data-visible', mostrar);
+        boton.toggleAttribute('inert', !mostrar);
+      };
+      new IntersectionObserver(([e]) => { pasoInicio = !e.isIntersecting; actualizar(); }).observe(inicio);
+      new IntersectionObserver(([e]) => { enContacto = e.isIntersecting; actualizar(); }).observe(contacto);
+    }
+  </script>
+</Base>

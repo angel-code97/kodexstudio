@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+
+# Imágenes de referencia de diseño (no se publican; incluye material de terceros)
+referencia/

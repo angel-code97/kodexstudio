@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import Destello from '../components/Destello.astro';
+import { SITIO, enlaceWhatsApp } from '../config';
+---
+
+<Base titulo={`Página no encontrada · ${SITIO.nombre}`} noIndexar>
+  <main id="contenido" class="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-16">
+    <div class="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-sky" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-20 -left-20 size-72 rounded-full bg-deco/60" aria-hidden="true"></div>
+    <Destello class="absolute right-[12%] top-[18%] size-10 text-white" />
+
+    <div class="relative max-w-xl text-center">
+      <a href="/" aria-label="Kódex Studio, inicio" class="inline-block rounded-lg"><Logo /></a>
+      <p class="eyebrow mt-12">Error 404</p>
+      <h1 class="mt-3 text-5xl font-semibold leading-tight sm:text-6xl">
+        Esta página <em class="font-medium text-teal">no existe.</em>
+      </h1>
+      <p class="mt-5 text-lg text-muted">
+        Puede que el enlace esté mal escrito o que la página se haya movido.
+      </p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn-primary">
+          Ir al inicio
+          <Icon name="derecha" class="size-4" />
+        </a>
+        <a href={enlaceWhatsApp()} target="_blank" rel="noopener" class="btn-outline">
+          <Icon name="whatsapp" class="size-5" />
+          Escríbenos
+        </a>
+      </div>
+    </div>
+  </main>
+</Base>

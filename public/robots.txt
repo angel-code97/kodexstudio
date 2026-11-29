@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kodexstudio.com.mx/sitemap-index.xml

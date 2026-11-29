@@ -1,0 +1,15 @@
+---
+// Sello circular con texto que gira alrededor.
+interface Props { texto: string; class?: string; fondo?: string; tinta?: string; estilo?: string }
+const { texto, class: clase = 'size-32', fondo = 'var(--color-white)', tinta = 'var(--color-navy)', estilo = '' } = Astro.props;
+const id = `sello-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class:list={['grid place-items-center rounded-full', clase]} style={`background:${fondo};${estilo}`} aria-hidden="true">
+  <svg class="sello-texto absolute inset-0 size-full" viewBox="0 0 120 120">
+    <defs><path id={id} d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+    <text style={`fill:${tinta}`} font-family="'Inter Variable', Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="2.6">
+      <textPath href={`#${id}`} textLength="270" lengthAdjust="spacing">{texto}</textPath>
+    </text>
+  </svg>
+  <slot />
+</div>
